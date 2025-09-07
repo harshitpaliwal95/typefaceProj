@@ -1,0 +1,51 @@
+{
+  "name": "nanosecnew",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "env-cmd -f ./env.dev next dev -p 4000",
+    "local": "env-cmd -f ./env.local next dev -p 4000",
+    "prod": "env-cmd -f ./env.prod next dev -p 4000",
+    "build:dev": "env-cmd -f ./env.dev next build",
+    "build:prod": "env-cmd -f ./env.prod next build",
+    "start:dev": "env-cmd -f ./env.dev next start",
+    "start:prod": "env-cmd -f ./env.prod next start",
+    "start": "next start",
+    "build": "next build",
+    "lint": "next lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:fix": "prettier --write --ignore-unknown .",
+    "lint:fix": "next lint --fix",
+    "check": "npm run format:check && npm run lint"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.8.2",
+    "axios": "^1.11.0",
+    "lucide-react": "^0.542.0",
+    "next": "15.5.2",
+    "openai": "^5.19.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-hot-toast": "^2.6.0",
+    "react-redux": "^9.2.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@next/eslint-plugin-next": "^15.5.2",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@typescript-eslint/eslint-plugin": "^8.41.0",
+    "@typescript-eslint/parser": "^8.41.0",
+    "env-cmd": "^10.1.0",
+    "eslint": "^9.34.0",
+    "eslint-config-next": "^15.5.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
