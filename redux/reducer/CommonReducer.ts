@@ -1,6 +1,6 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-type PageType = 'storyteller' | 'pricing' | 'doc' | 'home';
+type PageType = "storyteller" | "pricing" | "doc" | "home";
 
 export interface Message {
   id: string;
@@ -8,6 +8,7 @@ export interface Message {
   timestamp: number;
   userId: string;
   userName: string;
+  replyToId?: string | null;
 }
 
 export interface Chat {
@@ -31,17 +32,17 @@ interface InitialState {
 
 const initialState: InitialState = {
   waitlistModal: false,
-  pageType: 'home',
+  pageType: "home",
   chats: [],
   currentChatId: null,
   currentUser: {
-    id: 'user-1',
-    name: 'You',
+    id: "user-1",
+    name: "You",
   },
 };
 
 const commonSlice = createSlice({
-  name: 'common',
+  name: "common",
   initialState,
   reducers: {
     saveWaitlistModal: (state, action: PayloadAction<boolean>) => {
@@ -66,9 +67,13 @@ const commonSlice = createSlice({
     },
     sendMessage: (
       state,
-      action: PayloadAction<{ chatId: string; content: string }>
+      action: PayloadAction<{
+        chatId: string;
+        content: string;
+        replyToId?: string | null;
+      }>
     ) => {
-      const chat = state.chats.find(c => c.id === action.payload.chatId);
+      const chat = state.chats.find((c) => c.id === action.payload.chatId);
       if (chat) {
         const newMessage: Message = {
           id: `msg-${Date.now()}`,
@@ -76,13 +81,14 @@ const commonSlice = createSlice({
           timestamp: Date.now(),
           userId: state.currentUser.id,
           userName: state.currentUser.name,
+          replyToId: action.payload.replyToId || null,
         };
         chat.messages.push(newMessage);
         chat.lastMessageAt = Date.now();
 
         // Move chat to top of list
         const chatIndex = state.chats.findIndex(
-          c => c.id === action.payload.chatId
+          (c) => c.id === action.payload.chatId
         );
         if (chatIndex > 0) {
           const [movedChat] = state.chats.splice(chatIndex, 1);
@@ -91,7 +97,7 @@ const commonSlice = createSlice({
       }
     },
     deleteChat: (state, action: PayloadAction<string>) => {
-      state.chats = state.chats.filter(chat => chat.id !== action.payload);
+      state.chats = state.chats.filter((chat) => chat.id !== action.payload);
       if (state.currentChatId === action.payload) {
         state.currentChatId = state.chats.length > 0 ? state.chats[0].id : null;
       }
@@ -105,7 +111,7 @@ const commonSlice = createSlice({
         fromUser: { id: string; name: string };
       }>
     ) => {
-      const chat = state.chats.find(c => c.id === action.payload.chatId);
+      const chat = state.chats.find((c) => c.id === action.payload.chatId);
       if (chat) {
         const newMessage: Message = {
           id: `msg-${Date.now()}`,
@@ -119,7 +125,7 @@ const commonSlice = createSlice({
 
         // Move chat to top of list
         const chatIndex = state.chats.findIndex(
-          c => c.id === action.payload.chatId
+          (c) => c.id === action.payload.chatId
         );
         if (chatIndex > 0) {
           const [movedChat] = state.chats.splice(chatIndex, 1);
@@ -128,7 +134,7 @@ const commonSlice = createSlice({
       }
     },
   },
-  extraReducers: builder => {},
+  extraReducers: (builder) => {},
 });
 
 export const {

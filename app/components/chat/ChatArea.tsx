@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useAppSelector, useAppDispatch } from "@/redux/store";
 import { sendMessage, receiveMessage } from "@/redux/reducer/CommonReducer";
 import MessageBubble from "./MessageBubble";
@@ -12,6 +12,7 @@ export default function ChatArea() {
   const { chats, currentChatId, currentUser } = useAppSelector(
     (state) => state.common
   );
+  const [replyToId, setReplyToId] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const currentChat = chats.find((chat) => chat.id === currentChatId);
@@ -64,9 +65,11 @@ export default function ChatArea() {
 
   const handleSendMessage = (content: string) => {
     if (currentChatId) {
-      dispatch(sendMessage({ chatId: currentChatId, content }));
+      dispatch(sendMessage({ chatId: currentChatId, content, replyToId }));
     }
   };
+
+  console.log(replyToId);
 
   if (!currentChat) {
     return (
@@ -178,6 +181,8 @@ export default function ChatArea() {
                 <MessageBubble
                   message={message}
                   isCurrentUser={message.userId === currentUser.id}
+                  setReplyToId={setReplyToId}
+                  currentChat={currentChat}
                 />
               </div>
             ))}
